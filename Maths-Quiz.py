@@ -1,3 +1,24 @@
+
+import threading
+
+def ask_question():
+    answer = [None]
+
+    def get_input():
+        answer[0] = input("Your answer: ")
+
+    thread = threading.Thread(target=get_input)
+    thread.daemon = True
+    thread.start()
+    thread.join(timeout=10)
+
+    if thread.is_alive():
+        print("\nTime's up!")
+        return None
+
+    return answer[0]
+
+
 score = 0
 
 questions = [
@@ -16,13 +37,23 @@ while True:
 
     for question, answer in questions:
         print("\nWhat is", question, "?")
-        user_answer = float(input("Your answer: "))
+        user_answer = ask_question()
 
-        if abs(user_answer - answer) < 0.01:
-            print("Correct!")
-            score += 1
-        else:
+        if user_answer is None:
             print("Wrong! Correct answer:", round(answer, 2))
+            continue
+
+        try:
+            user_answer = float(user_answer)
+
+            if abs(user_answer - answer) < 0.01:
+                print("Correct!")
+                score += 1
+            else:
+                print("Wrong! Correct answer:", round(answer, 2))
+
+        except ValueError:
+            print("Invalid input! Correct answer:", round(answer, 2))
 
     percentage = (score / len(questions)) * 100
 
