@@ -48,4 +48,4 @@ python math_quiz.py
 - Understood how to implement a timer in a quiz application.
 
 ## 👩‍💻 Author
-Created as a Python learning project.
+**Riddhi Deshmukh**
